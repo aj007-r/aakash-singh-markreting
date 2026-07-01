@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sora: "Sora", sans-serif;
+  --font-inter: "Inter", sans-serif;
+  --font-manrope: "Manrope", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body {
+  @apply bg-brand-mist text-brand-ink dark:bg-[#0B1120] dark:text-slate-100 font-body antialiased;
+}
+
+::selection {
+  @apply bg-brand-blue/30 text-brand-ink dark:text-white;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-brand-blue/30 rounded-full;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-brand-blue/50;
+}
+
+/* Accessible focus ring */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid #06b6d4;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.glass {
+  @apply bg-white/60 dark:bg-white/5 backdrop-blur-xl border border-white/40 dark:border-white/10;
+}
+
+.glass-strong {
+  @apply bg-white/80 dark:bg-[#111827]/70 backdrop-blur-2xl border border-white/50 dark:border-white/10;
+}
+
+.text-gradient {
+  @apply bg-brand-gradient bg-clip-text text-transparent;
+}
+
+.section-pad {
+  @apply px-6 sm:px-10 lg:px-20 py-20 lg:py-28;
+}
+
+.container-max {
+  @apply max-w-7xl mx-auto;
+}
+
+.eyebrow {
+  @apply inline-flex items-center gap-2 text-xs font-semibold tracking-[0.2em] uppercase text-brand-blue dark:text-brand-cyan;
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-brand-gradient text-white font-semibold px-7 py-3.5 shadow-glow hover:shadow-[0_0_55px_-8px_rgba(6,182,212,0.6)] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300;
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 rounded-full border border-brand-ink/15 dark:border-white/20 px-7 py-3.5 font-semibold text-brand-ink dark:text-white hover:bg-brand-ink/5 dark:hover:bg-white/10 hover:-translate-y-0.5 transition-all duration-300;
+}
+
+.card-hover {
+  @apply transition-all duration-300 hover:-translate-y-1.5 hover:shadow-glass;
+}
